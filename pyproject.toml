@@ -1,0 +1,84 @@
+[project]
+name = "opspilot-ai"
+version = "0.1.0"
+description = "Multi-agent AI platform for IT operations and incident management"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "httpx>=0.29.0",
+    "langchain>=1.7.1",
+    "langchain-core>=1.9.6",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.11",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-sqlite>=3.2.0",
+    "langsmith>=0.18.3",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.5",
+    "rich>=15.0.0",
+    "sqlalchemy>=2.1.10",
+    "structlog>=26.1.0",
+    "tenacity>=9.2.1",
+    "typer>=0.29.0",
+]
+
+[project.scripts]
+opspilot = "opspilot.cli.app:app"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opspilot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra"
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["opspilot"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+files = ["src/opspilot"]
+warn_unreachable = true
+show_error_codes = true
